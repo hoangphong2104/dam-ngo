@@ -1,0 +1,305 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Lễ Dạm Ngõ - Hoàng Phong & Hồng Nhung</title>
+<link href="https://fonts.googleapis.com/css2?family=Pinyon+Script&family=Playfair+Display:wght@400;600;700&family=Dancing+Script:wght@500;600&family=Noto+Sans+SC:wght@900&display=swap" rel="stylesheet">
+<style>
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+
+  html, body {
+    width: 100%; height: 100%;
+    background: #111;
+    display: flex; align-items: center; justify-content: center;
+    overflow: hidden;
+  }
+
+  .slide {
+    width: 1920px; height: 1080px;
+    position: relative; overflow: hidden;
+    background: radial-gradient(ellipse 120% 100% at 50% 0%, #fde8ed 0%, #f9cdd6 40%, #f5bac8 80%, #f0aec0 100%);
+  }
+
+  .bg-texture {
+    position: absolute; inset: 0;
+    background-image:
+      radial-gradient(circle at 20% 50%, rgba(255,220,230,0.3) 0%, transparent 50%),
+      radial-gradient(circle at 80% 50%, rgba(255,220,230,0.3) 0%, transparent 50%);
+    z-index: 1;
+  }
+
+  .cherry-tr {
+    position: absolute; top: -20px; right: -20px;
+    width: 520px; z-index: 4;
+    opacity: 0; animation: fadeIn 1.2s ease 0.3s forwards;
+  }
+  .cherry-bl {
+    position: absolute; bottom: -20px; left: -20px;
+    width: 460px; z-index: 4;
+    opacity: 0; animation: fadeIn 1.2s ease 0.5s forwards;
+  }
+
+  .petals { position: absolute; inset: 0; z-index: 2; pointer-events: none; }
+
+  @keyframes fall {
+    0%   { transform: translateY(-40px) rotate(0deg); opacity: 0; }
+    10%  { opacity: 1; }
+    90%  { opacity: 0.6; }
+    100% { transform: translateY(1120px) rotate(720deg); opacity: 0; }
+  }
+
+  .title {
+    position: absolute; top: 52px; left: 0; right: 0;
+    text-align: center;
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 600;
+    letter-spacing: 0.55em; color: #6b1228;
+    text-transform: uppercase; z-index: 10;
+    opacity: 0; animation: slideDown 1s ease 0.2s forwards;
+  }
+
+  .xi-bg {
+    position: absolute; top: 50%; left: 50%;
+    transform: translate(-50%, -50%);
+    font-family: 'Noto Sans SC', 'Microsoft YaHei', sans-serif;
+    font-weight: 900; font-size: 500px;
+    color: rgba(185,60,80,0.20);
+    z-index: 2; user-select: none; line-height: 1;
+    opacity: 0; animation: fadeIn 1.5s ease 0.8s forwards;
+  }
+
+  .groom {
+    position: absolute; left: 55px; top: 185px;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 225px; color: #6b1228;
+    line-height: 0.88; z-index: 10;
+    letter-spacing: -0.02em;
+    opacity: 0; animation: slideLeft 1.2s ease 0.6s forwards;
+  }
+  .bride {
+    position: absolute; right: 55px; top: 185px;
+    font-family: 'Pinyon Script', cursive;
+    font-size: 225px; color: #6b1228;
+    line-height: 0.88; z-index: 10; text-align: right;
+    letter-spacing: -0.02em;
+    opacity: 0; animation: slideRight 1.2s ease 0.6s forwards;
+  }
+
+  .thanks {
+    position: absolute; bottom: 155px; left: 0; right: 0;
+    text-align: center;
+    font-family: 'Dancing Script', cursive;
+    font-size: 46px; font-weight: 500; color: #6b1228;
+    line-height: 1.6; z-index: 10;
+    opacity: 0; animation: fadeIn 1.2s ease 1s forwards;
+  }
+
+  .calendar-section {
+    position: absolute; bottom: 42px; left: 0; right: 0;
+    display: flex; align-items: center; justify-content: center;
+    z-index: 10; opacity: 0; animation: fadeIn 1.2s ease 1.2s forwards;
+  }
+  .cal-divider {
+    width: 1px; height: 80px;
+    background: rgba(107,18,40,0.3); margin: 0 50px;
+  }
+  .cal-block {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center; min-width: 260px;
+  }
+  .cal-label {
+    font-family: 'Playfair Display', serif;
+    font-size: 19px; letter-spacing: 0.25em;
+    color: rgba(107,18,40,0.7); text-transform: uppercase;
+    font-weight: 400; margin-bottom: 2px;
+  }
+  .cal-date-main {
+    font-family: 'Playfair Display', serif;
+    font-size: 52px; font-weight: 700; color: #6b1228;
+    line-height: 1; letter-spacing: 0.05em;
+  }
+  .doves-center {
+    display: flex; flex-direction: column;
+    align-items: center; justify-content: center;
+  }
+
+  @keyframes fadeIn   { from{opacity:0;} to{opacity:1;} }
+  @keyframes slideDown  { from{opacity:0;transform:translateY(-30px);} to{opacity:1;transform:translateY(0);} }
+  @keyframes slideLeft  { from{opacity:0;transform:translateX(-60px);} to{opacity:1;transform:translateX(0);} }
+  @keyframes slideRight { from{opacity:0;transform:translateX(60px);} to{opacity:1;transform:translateX(0);} }
+</style>
+</head>
+<body>
+<div class="slide" id="slide">
+
+  <div class="bg-texture"></div>
+  <div class="petals" id="petals"></div>
+
+  <!-- HOA ANH ĐÀO GÓC TRÊN PHẢI -->
+  <svg class="cherry-tr" viewBox="0 0 520 420" xmlns="http://www.w3.org/2000/svg">
+    <path d="M520 0 Q420 60 350 130 Q280 200 240 300 Q220 350 210 420" stroke="#c87060" stroke-width="3" fill="none" opacity="0.35"/>
+    <path d="M460 30 Q390 100 330 170" stroke="#c87060" stroke-width="2" fill="none" opacity="0.28"/>
+    <g transform="translate(345,125)">
+      <ellipse cx="0" cy="-20" rx="17" ry="9" fill="#f5b0c4" opacity="0.93"/>
+      <ellipse cx="19" cy="-6" rx="17" ry="9" fill="#f0a0b4" transform="rotate(72 0 0)" opacity="0.93"/>
+      <ellipse cx="12" cy="16" rx="17" ry="9" fill="#f5b0c4" transform="rotate(144 0 0)" opacity="0.93"/>
+      <ellipse cx="-12" cy="16" rx="17" ry="9" fill="#f0a0b4" transform="rotate(216 0 0)" opacity="0.93"/>
+      <ellipse cx="-19" cy="-6" rx="17" ry="9" fill="#f5b0c4" transform="rotate(288 0 0)" opacity="0.93"/>
+      <circle cx="0" cy="0" r="9" fill="#fff0f4"/><circle cx="0" cy="0" r="4" fill="#f5b8c4"/>
+      <line x1="0" y1="4" x2="4" y2="12" stroke="#e898a8" stroke-width="1"/>
+      <line x1="0" y1="4" x2="-3" y2="12" stroke="#e898a8" stroke-width="1"/>
+    </g>
+    <g transform="translate(450,60)">
+      <ellipse cx="0" cy="-17" rx="15" ry="8" fill="#f8c8d4" opacity="0.9"/>
+      <ellipse cx="16" cy="-5" rx="15" ry="8" fill="#f0b0c0" transform="rotate(72 0 0)" opacity="0.9"/>
+      <ellipse cx="10" cy="14" rx="15" ry="8" fill="#f8c8d4" transform="rotate(144 0 0)" opacity="0.9"/>
+      <ellipse cx="-10" cy="14" rx="15" ry="8" fill="#f0b0c0" transform="rotate(216 0 0)" opacity="0.9"/>
+      <ellipse cx="-16" cy="-5" rx="15" ry="8" fill="#f8c8d4" transform="rotate(288 0 0)" opacity="0.9"/>
+      <circle cx="0" cy="0" r="8" fill="#fff5f8"/>
+    </g>
+    <g transform="translate(285,200)">
+      <ellipse cx="0" cy="-14" rx="12" ry="6.5" fill="#f5b8c8" opacity="0.88"/>
+      <ellipse cx="13" cy="-4" rx="12" ry="6.5" fill="#f0a8b8" transform="rotate(72 0 0)" opacity="0.88"/>
+      <ellipse cx="8" cy="11" rx="12" ry="6.5" fill="#f5b8c8" transform="rotate(144 0 0)" opacity="0.88"/>
+      <ellipse cx="-8" cy="11" rx="12" ry="6.5" fill="#f0a8b8" transform="rotate(216 0 0)" opacity="0.88"/>
+      <ellipse cx="-13" cy="-4" rx="12" ry="6.5" fill="#f5b8c8" transform="rotate(288 0 0)" opacity="0.88"/>
+      <circle cx="0" cy="0" r="6.5" fill="#fff8fa"/>
+    </g>
+    <ellipse cx="320" cy="180" rx="16" ry="6" fill="#90c880" transform="rotate(28 320 180)" opacity="0.45"/>
+    <ellipse cx="295" cy="220" rx="14" ry="5.5" fill="#80b870" transform="rotate(-18 295 220)" opacity="0.4"/>
+    <ellipse cx="420" cy="200" rx="9" ry="4.5" fill="#f5b8c8" transform="rotate(40 420 200)" opacity="0.55"/>
+    <ellipse cx="340" cy="270" rx="8" ry="4" fill="#f0a8b8" transform="rotate(-25 340 270)" opacity="0.48"/>
+    <ellipse cx="480" cy="140" rx="7" ry="3.5" fill="#f8c4d0" transform="rotate(55 480 140)" opacity="0.5"/>
+    <g transform="translate(375,100)"><ellipse cx="0" cy="0" rx="6" ry="10" fill="#f0a8b8" opacity="0.7"/></g>
+  </svg>
+
+  <!-- HOA ANH ĐÀO GÓC DƯỚI TRÁI -->
+  <svg class="cherry-bl" viewBox="0 0 460 380" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 380 Q80 300 150 220 Q220 140 280 60 Q310 20 340 0" stroke="#c87060" stroke-width="3" fill="none" opacity="0.35"/>
+    <path d="M0 300 Q70 230 130 160" stroke="#c87060" stroke-width="2" fill="none" opacity="0.28"/>
+    <g transform="translate(140,225)">
+      <ellipse cx="0" cy="-18" rx="16" ry="8.5" fill="#f5b0c4" opacity="0.93"/>
+      <ellipse cx="17" cy="-6" rx="16" ry="8.5" fill="#f0a0b4" transform="rotate(72 0 0)" opacity="0.93"/>
+      <ellipse cx="11" cy="15" rx="16" ry="8.5" fill="#f5b0c4" transform="rotate(144 0 0)" opacity="0.93"/>
+      <ellipse cx="-11" cy="15" rx="16" ry="8.5" fill="#f0a0b4" transform="rotate(216 0 0)" opacity="0.93"/>
+      <ellipse cx="-17" cy="-6" rx="16" ry="8.5" fill="#f5b0c4" transform="rotate(288 0 0)" opacity="0.93"/>
+      <circle cx="0" cy="0" r="9" fill="#fff0f4"/><circle cx="0" cy="0" r="4" fill="#f5b8c4"/>
+    </g>
+    <g transform="translate(65,310)">
+      <ellipse cx="0" cy="-16" rx="14" ry="7.5" fill="#f8c4d4" opacity="0.9"/>
+      <ellipse cx="15" cy="-5" rx="14" ry="7.5" fill="#f0a8b8" transform="rotate(72 0 0)" opacity="0.9"/>
+      <ellipse cx="9" cy="13" rx="14" ry="7.5" fill="#f8c4d4" transform="rotate(144 0 0)" opacity="0.9"/>
+      <ellipse cx="-9" cy="13" rx="14" ry="7.5" fill="#f0a8b8" transform="rotate(216 0 0)" opacity="0.9"/>
+      <ellipse cx="-15" cy="-5" rx="14" ry="7.5" fill="#f8c4d4" transform="rotate(288 0 0)" opacity="0.9"/>
+      <circle cx="0" cy="0" r="7.5" fill="#fff5f8"/>
+    </g>
+    <g transform="translate(210,150)">
+      <ellipse cx="0" cy="-13" rx="11" ry="6" fill="#f5b8c8" opacity="0.86"/>
+      <ellipse cx="12" cy="-4" rx="11" ry="6" fill="#f0a8b8" transform="rotate(72 0 0)" opacity="0.86"/>
+      <ellipse cx="8" cy="10" rx="11" ry="6" fill="#f5b8c8" transform="rotate(144 0 0)" opacity="0.86"/>
+      <ellipse cx="-8" cy="10" rx="11" ry="6" fill="#f0a8b8" transform="rotate(216 0 0)" opacity="0.86"/>
+      <ellipse cx="-12" cy="-4" rx="11" ry="6" fill="#f5b8c8" transform="rotate(288 0 0)" opacity="0.86"/>
+      <circle cx="0" cy="0" r="6" fill="#fff8fa"/>
+    </g>
+    <ellipse cx="160" cy="205" rx="15" ry="5.5" fill="#90c880" transform="rotate(-30 160 205)" opacity="0.45"/>
+    <ellipse cx="105" cy="275" rx="13" ry="5" fill="#80b870" transform="rotate(18 105 275)" opacity="0.4"/>
+    <ellipse cx="40" cy="240" rx="8" ry="4" fill="#f5b8c8" transform="rotate(-35 40 240)" opacity="0.55"/>
+    <ellipse cx="170" cy="290" rx="7" ry="3.5" fill="#f0a8b8" transform="rotate(22 170 290)" opacity="0.48"/>
+    <g transform="translate(170,185)"><ellipse cx="0" cy="0" rx="5" ry="9" fill="#f0a8b8" opacity="0.68"/></g>
+  </svg>
+
+  <!-- CHỮ SONG HỶ NỀN MỜ -->
+  <div class="xi-bg">囍</div>
+
+  <!-- TIÊU ĐỀ -->
+  <div class="title">Lễ Dạm Ngõ</div>
+
+  <!-- TÊN CHÚ RỂ -->
+  <div class="groom">Hoàng<br>Phong</div>
+
+  <!-- TÊN CÔ DÂU -->
+  <div class="bride">Hồng<br>Nhung</div>
+
+  <!-- CÂU CẢM ƠN -->
+  <div class="thanks">
+    Xin cảm ơn hai bên gia đình đã yêu thương và vun đắp cho chúng con!
+  </div>
+
+  <!-- NGÀY THÁNG -->
+  <div class="calendar-section">
+    <div class="cal-block">
+      <div class="cal-label">Lịch Dương</div>
+      <div class="cal-date-main">02 . 05 . 2026</div>
+    </div>
+    <div class="cal-divider"></div>
+    <div class="doves-center">
+      <svg viewBox="0 0 200 90" width="200" xmlns="http://www.w3.org/2000/svg">
+        <g transform="translate(48,42)">
+          <path d="M0 0 Q-16-13-25-7 Q-33-3-22 2 Q-27 0-18 6 Q-23 10-10 8 Q-3 12 8 5 Q17 1 13-9 Q5-12 0 0Z" fill="#f5e8d0" opacity="0.9"/>
+          <path d="M0-4 Q7-17 20-13 Q13-9 11-4Z" fill="#ede0c0" opacity="0.85"/>
+          <ellipse cx="4" cy="3" rx="6" ry="3.5" fill="#f0e0c8" opacity="0.88"/>
+          <path d="M10 2 L15 1 L10 4Z" fill="#e8c870" opacity="0.82"/>
+          <circle cx="9" cy="1" r="1.1" fill="#5a3015" opacity="0.8"/>
+        </g>
+        <g transform="translate(152,42) scale(-1,1)">
+          <path d="M0 0 Q-16-13-25-7 Q-33-3-22 2 Q-27 0-18 6 Q-23 10-10 8 Q-3 12 8 5 Q17 1 13-9 Q5-12 0 0Z" fill="#f5e8d0" opacity="0.9"/>
+          <path d="M0-4 Q7-17 20-13 Q13-9 11-4Z" fill="#ede0c0" opacity="0.85"/>
+          <ellipse cx="4" cy="3" rx="6" ry="3.5" fill="#f0e0c8" opacity="0.88"/>
+          <path d="M10 2 L15 1 L10 4Z" fill="#e8c870" opacity="0.82"/>
+          <circle cx="9" cy="1" r="1.1" fill="#5a3015" opacity="0.8"/>
+        </g>
+        <path d="M98 30 Q100 24 102 30 Q107 27 105 33 Q102 40 100 43 Q98 40 95 33 Q93 27 98 30Z" fill="#e06878" opacity="0.6"/>
+      </svg>
+    </div>
+    <div class="cal-divider"></div>
+    <div class="cal-block">
+      <div class="cal-label">Lịch Âm</div>
+      <div class="cal-date-main">16 . 03 . Bính Ngọ</div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+  function scaleSlide() {
+    const slide = document.getElementById('slide');
+    const vw = window.innerWidth, vh = window.innerHeight;
+    const sw = 1920, sh = 1080;
+    const scale = Math.min(vw/sw, vh/sh);
+    slide.style.transform = `scale(${scale})`;
+    slide.style.transformOrigin = 'top left';
+    slide.style.position = 'fixed';
+    slide.style.left = Math.max(0,(vw-sw*scale)/2)+'px';
+    slide.style.top  = Math.max(0,(vh-sh*scale)/2)+'px';
+    slide.style.width  = sw+'px';
+    slide.style.height = sh+'px';
+  }
+  window.addEventListener('resize', scaleSlide);
+  scaleSlide();
+
+  const container = document.getElementById('petals');
+  const colors = ['rgba(240,160,175,0.5)','rgba(250,190,205,0.45)','rgba(235,145,165,0.4)','rgba(255,200,215,0.45)'];
+  for (let i=0; i<22; i++) {
+    const p = document.createElement('div');
+    const size = 8 + Math.random()*14;
+    const left = Math.random()*100;
+    const delay = Math.random()*12;
+    const dur  = 8 + Math.random()*10;
+    const color = colors[Math.floor(Math.random()*colors.length)];
+    p.style.cssText = `position:absolute;width:${size}px;height:${size*0.55}px;left:${left}%;top:-20px;background:${color};border-radius:50% 0 50% 0;animation:fall ${dur}s linear ${delay}s infinite;`;
+    container.appendChild(p);
+  }
+
+  document.addEventListener('keydown', e => {
+    if (e.key==='F11'||e.key==='f') {
+      if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+      else document.exitFullscreen();
+    }
+  });
+  document.getElementById('slide').addEventListener('click', () => {
+    if (!document.fullscreenElement) document.documentElement.requestFullscreen();
+  });
+</script>
+</body>
+</html>
