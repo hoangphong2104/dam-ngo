@@ -1,0 +1,16 @@
+{
+  "rate": 4135.45,
+  "headless": false,
+  "max_pages_scroll": 3,
+  "exclude_words": ["收", "求购", "同款", "仿", "配件", "坏", "维修", "零件", "高仿"],
+  "deal_ratio": 0.8,
+  "min_samples": 5,
+  "queries": [
+    {"q": "Comandante C40 手摇磨豆机", "max_price": 1500},
+    {"q": "1Zpresso ZP6 手摇磨豆机", "max_price": 1100},
+    {"q": "Timemore 栗子 手摇磨豆机", "max_price": 500},
+    {"q": "Kingrinder K6 手摇磨豆机", "max_price": 600},
+    {"q": "KINU M47 手摇磨豆机", "max_price": 2500}
+  ],
+  "telegram": {"bot_token": "", "chat_id": ""}
+}
